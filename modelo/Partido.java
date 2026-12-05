@@ -4,7 +4,7 @@ import enums.*;
 
 import java.time.LocalDateTime;
 
-public class Partido {
+public class Partido implements java.io.Serializable {
     private final int idPartido;
     private LocalDateTime fecha;
     private EstadoPartido estado;
