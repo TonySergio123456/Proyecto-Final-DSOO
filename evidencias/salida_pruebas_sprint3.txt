@@ -1,0 +1,13 @@
+[OK] Sistema nuevo sin datos precargados
+[OK] Registro de jugadores con IDs
+[OK] Rechazo de nickname repetido
+Torneo creado: Copa Sprint 3
+[OK] Creación y consulta de torneo
+[OK] Inscripciones confirmadas
+[OK] Partido y campeón calculados
+[OK] Archivo recuperable creado
+[OK] Exportación CSV legible
+[OK] Recuperación de jugadores, torneo y campeón
+[OK] Continuación de identificadores tras cargar
+
+TOTAL SPRINT 3: 10 verificaciones correctas

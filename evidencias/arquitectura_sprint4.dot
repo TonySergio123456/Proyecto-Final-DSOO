@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.38", ranksep="0.6", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.15", penwidth=1.2];
+  edge [color="#54718f", penwidth=1.5, arrowsize=0.7];
+  main [label="Main.java\nInicio de la aplicación", fillcolor="#dbe7f5", color="#6d91c2"];
+  swing [label="interfaz/\nVentanaPrincipal · Estilos\nPantallas Swing",fillcolor="#d4f4ee", color="#249b86"];
+  consola [label="MenuConsola.java\nModo Sprint 3",fillcolor="#f1f4fa", color="#acbacd"];
+  app [label="servicio/\nGestionAplicacion\nOperaciones y validaciones", fillcolor="#dbe7f5",color="#6d91c2"];
+  datos [label="DatosSistema\nJugadores y torneos", fillcolor="#fff1d9",color="#d6a45b"];
+  modelo [label="modelo/ + enums/\nJugador · Torneo · Partido\nInscripción · Resultado",fillcolor="#fff1d9",color="#d6a45b"];
+  archivos [label="GestorArchivos\nGuarda y carga datos",fillcolor="#dbe7f5",color="#6d91c2"];
+  disco [label="datos/sistema.dat\n+ reportes CSV",fillcolor="#f4f6f8",color="#a2acb7"];
+  main -> swing; main -> consola; swing -> app; consola -> datos; app -> datos; datos -> modelo; app -> archivos; archivos -> disco;
+}

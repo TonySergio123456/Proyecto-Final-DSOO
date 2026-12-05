@@ -1,0 +1,48 @@
+Datos cargados: 0 jugadores y 0 torneos.
+
+========== SISTEMA DE TORNEOS ==========
+1. Registrar jugador
+2. Ver jugadores
+3. Crear torneo
+4. Ver torneos
+5. Inscribir jugador
+6. Iniciar torneo
+7. Generar siguiente ronda
+8. Ver enfrentamientos
+9. Registrar resultado
+10. Ver clasificación
+11. Guardar datos
+0. Guardar y salir
+Opción: Nombre: País: Nickname: Rol o posición: Edad: Jugador registrado con ID 1
+Información guardada en datos/sistema.dat y exportada a CSV.
+
+========== SISTEMA DE TORNEOS ==========
+1. Registrar jugador
+2. Ver jugadores
+3. Crear torneo
+4. Ver torneos
+5. Inscribir jugador
+6. Iniciar torneo
+7. Generar siguiente ronda
+8. Ver enfrentamientos
+9. Registrar resultado
+10. Ver clasificación
+11. Guardar datos
+0. Guardar y salir
+Opción: Jugador 1: CarlosPro (Carlos, Perú) | CarlosPro | Partidas: 0 | Victorias: 0
+
+========== SISTEMA DE TORNEOS ==========
+1. Registrar jugador
+2. Ver jugadores
+3. Crear torneo
+4. Ver torneos
+5. Inscribir jugador
+6. Iniciar torneo
+7. Generar siguiente ronda
+8. Ver enfrentamientos
+9. Registrar resultado
+10. Ver clasificación
+11. Guardar datos
+0. Guardar y salir
+Opción: Información guardada en datos/sistema.dat y exportada a CSV.
+Programa cerrado.
