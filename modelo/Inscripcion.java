@@ -4,7 +4,7 @@ import enums.*;
 
 import java.time.LocalDate;
 
-public class Inscripcion {
+public class Inscripcion implements java.io.Serializable {
     private final int idInscripcion;
     private final LocalDate fechaInscripcion;
     private EstadoInscripcion estado;
