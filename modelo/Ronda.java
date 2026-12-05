@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Ronda {
+public class Ronda implements java.io.Serializable {
     private final int idRonda;
     private final int numero;
     private final FaseRonda faseRonda;
