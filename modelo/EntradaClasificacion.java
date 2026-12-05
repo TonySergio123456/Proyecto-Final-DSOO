@@ -2,7 +2,7 @@ package modelo;
 
 import enums.*;
 
-public class EntradaClasificacion {
+public class EntradaClasificacion implements java.io.Serializable {
     private final int idEntrada;
     private final Participante participante;
     private int victorias;
