@@ -4,7 +4,7 @@ import enums.*;
 
 import java.time.LocalDateTime;
 
-public class Resultado {
+public class Resultado implements java.io.Serializable {
     private final int idResultado;
     private final int puntosA;
     private final int puntosB;
