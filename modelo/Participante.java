@@ -2,7 +2,7 @@ package modelo;
 
 import enums.*;
 
-public abstract class Participante {
+public abstract class Participante implements java.io.Serializable {
     private final int idParticipante;
     private String nombre;
     private String pais;
