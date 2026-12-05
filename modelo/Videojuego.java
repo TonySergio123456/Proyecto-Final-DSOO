@@ -2,7 +2,7 @@ package modelo;
 
 import enums.*;
 
-public class Videojuego {
+public class Videojuego implements java.io.Serializable {
     private final int idVideojuego;
     private String nombre;
     private String genero;
