@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Torneo {
+public class Torneo implements java.io.Serializable {
     private final int idTorneo;
     private String nombre;
     private LocalDate fechaInicio;
