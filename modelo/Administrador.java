@@ -1,49 +1,47 @@
-    package modelo;
+package modelo;
 
-    import enums.*;
+import enums.*;
 
-    import java.util.ArrayList;
-    import java.util.Comparator;
-    import java.util.Collections;
-    import java.util.List;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-    public class Clasificacion implements java.io.Serializable {
-        private final int idClasificacion;
-        private final List<EntradaClasificacion> entradas = new ArrayList<>();
-        private final List<Integer> partidosContabilizados = new ArrayList<>();
-        public Clasificacion(int idClasificacion) { this.idClasificacion = idClasificacion; }
-        public int getIdClasificacion() { return idClasificacion; }
-        public List<EntradaClasificacion> getEntradas() { return Collections.unmodifiableList(entradas); }
-        public void agregarParticipante(Participante participante) {
-            if (entradas.stream().noneMatch(e -> e.getParticipante() == participante))
-                entradas.add(new EntradaClasificacion(entradas.size() + 1, participante));
-        }
-        public void actualizarPosiciones(List<Partido> partidos) {
-            for (Partido partido : partidos) {
-                if (partido.getEstado() != EstadoPartido.FINALIZADO || partidosContabilizados.contains(partido.getIdPartido())) continue;
-                agregarParticipante(partido.getParticipanteA());
-                agregarParticipante(partido.getParticipanteB());
-                Resultado r = partido.getResultado();
-                entradaDe(partido.getParticipanteA()).actualizarEstadisticas(r.getPuntosA() > r.getPuntosB(), r.getPuntosA());
-                entradaDe(partido.getParticipanteB()).actualizarEstadisticas(r.getPuntosB() > r.getPuntosA(), r.getPuntosB());
-                partidosContabilizados.add(partido.getIdPartido());
-            }
-            calcularPosiciones();
-        }
-        private EntradaClasificacion entradaDe(Participante p) {
-            return entradas.stream().filter(e -> e.getParticipante() == p).findFirst().orElseThrow();
-        }
-        public void calcularPosiciones() {
-            entradas.sort(Comparator.comparingInt(EntradaClasificacion::getVictorias).reversed()
-                    .thenComparing(Comparator.comparingInt(EntradaClasificacion::getPuntos).reversed())
-                    .thenComparing(e -> e.getParticipante().getNombre()));
-            for (int i = 0; i < entradas.size(); i++) entradas.get(i).setPosicion(i + 1);
-        }
-        public String mostrarClasificacion() {
-            StringBuilder sb = new StringBuilder("CLASIFICACIÓN\n");
-            for (EntradaClasificacion e : entradas) sb.append(e.getPosicion()).append(". ")
-                    .append(e.getParticipante().getNombre()).append(" | V: ").append(e.getVictorias())
-                    .append(" | D: ").append(e.getDerrotas()).append(" | Puntos: ").append(e.getPuntos()).append('\n');
-            return sb.toString();
+public class Administrador implements java.io.Serializable {
+    private final int idAdministrador;
+    private String nombre;
+    private String correo;
+    private String contrasena;
+    private final List<Torneo> torneos = new ArrayList<>();
+
+    public Administrador(int idAdministrador, String nombre, String correo, String contrasena) {
+        this.idAdministrador = idAdministrador;
+        this.nombre = Validaciones.texto(nombre, "nombre");
+        this.correo = Validaciones.texto(correo, "correo");
+        this.contrasena = Validaciones.texto(contrasena, "contraseña");
+    }
+    public List<Torneo> getTorneos() { return Collections.unmodifiableList(torneos); }
+    public Torneo crearTorneo(int id, String nombre, LocalDate inicio, LocalDate fin,
+                             int maxParticipantes, Modalidad modalidad, FormatoTorneo formato, Videojuego videojuego) {
+        if (torneos.stream().anyMatch(t -> t.getIdTorneo() == id)) throw new IllegalArgumentException("ID de torneo repetido");
+        Torneo torneo = new Torneo(id, nombre, inicio, fin, maxParticipantes, modalidad, formato, videojuego);
+        torneos.add(torneo);
+        torneo.crearTorneo();
+        return torneo;
+    }
+    public void modificarTorneo(Torneo torneo, String nombre, LocalDate inicio, LocalDate fin) {
+        Validaciones.condicion(torneos.contains(torneo), "Torneo ajeno al administrador");
+        torneo.modificarDatos(nombre, inicio, fin);
+    }
+    public void eliminarTorneo(Torneo torneo) {
+        Validaciones.condicion(torneos.contains(torneo), "Torneo ajeno al administrador");
+        torneo.cancelarTorneo();
+        torneos.remove(torneo);
+    }
+    public void gestionarInscripciones(Torneo torneo) {
+        Validaciones.condicion(torneos.contains(torneo), "Torneo ajeno al administrador");
+        for (Inscripcion inscripcion : torneo.getInscripciones()) {
+            if (inscripcion.getEstado() == EstadoInscripcion.PENDIENTE) inscripcion.confirmar();
         }
     }
+}
