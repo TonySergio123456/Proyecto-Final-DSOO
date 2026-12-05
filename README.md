@@ -1,127 +1,184 @@
 # Sistema de Gestión de Torneos de Videojuegos
 
-Proyecto académico de **Programación Orientada a Objetos (Java)** basado en un diagrama UML. Permite simular desde consola torneos de videojuegos, registrar jugadores, programar partidas y obtener resultados.
+Proyecto final del curso **Desarrollo de Software Orientado a Objetos**, desarrollado en Java a partir de un diagrama de clases UML. La versión del **Sprint 4** incorpora una interfaz gráfica de escritorio con **Java Swing**, pero también permite seguir utilizando el menú de consola del Sprint 3.
 
-## Datos generales
+## Información del trabajo
 
 | Dato | Información |
-| --- | --- |
+|---|---|
 | Universidad | Universidad Nacional de San Agustín de Arequipa (UNSA) |
 | Curso | Desarrollo de Software Orientado a Objetos |
-| Integrante | Tony Sergio Palomino Frisancho |
-| Participación | Líder y único integrante |
+| Estudiante | Tony Sergio Palomino Frisancho |
+| Rol | Líder y único integrante |
 | Lenguaje | Java 17 o superior |
-| Interfaz actual | Consola |
+| Librerías externas | No se necesitan |
+| Base de datos | No se requiere; los datos se guardan en archivos locales |
 
-## Funciones disponibles
+## ¿Qué hace la aplicación?
 
-- Crear torneos asociados a un videojuego.
-- Inscribir y confirmar participantes; detectar inscripciones duplicadas.
-- Organizar partidas de **eliminación directa**.
-- Registrar marcadores, clasificar ganadores y determinar al campeón.
-- Consultar la clasificación.
-- Ejecutar pruebas adicionales con cuatro jugadores, semifinales y final.
+La aplicación administra torneos individuales de videojuegos con **eliminación directa**. Permite:
 
-## Estructura del proyecto
+- Registrar jugadores, con nombre, país, nickname, rol y edad.
+- Crear torneos indicando videojuego, fechas y capacidad.
+- Inscribir jugadores, validar duplicados y controlar los cupos disponibles.
+- Iniciar torneos y generar semifinales, finales y otras rondas.
+- Consultar los enfrentamientos e introducir los marcadores de cada partida.
+- Impedir resultados empatados, determinar los ganadores y calcular clasificaciones.
+- Mostrar el campeón cuando finaliza la competición.
+- Guardar y recuperar información al cerrar y volver a abrir el programa.
+- Exportar listados de jugadores, torneos y partidos en CSV.
 
-```text
-SistemaTorneos_Organizado/
-├── Main.java                      # Ejemplo de ejecución
-├── modelo/                        # Clases del UML y validaciones
-│   ├── Torneo.java
-│   ├── Jugador.java
-│   ├── Equipo.java
-│   ├── Inscripcion.java
-│   ├── Ronda.java
-│   ├── Partido.java
-│   └── ...
-├── enums/                         # Enumeraciones (estados, tipos, formatos)
-│   ├── Modalidad.java
-│   ├── FormatoTorneo.java
-│   └── ...
-├── servicio/                      # Operaciones que usan las clases del modelo
-│   ├── GestionTorneos.java
-│   └── GestionInscripciones.java
-├── pruebas/                       # Comprobaciones por consola
-│   └── PruebasSprint2.java
-├── evidencias/                     # Imágenes del informe
-│   ├── diagrama_uml.png
-│   ├── pruebas_sprint2.png
-│   └── estructura_proyecto.png
-└── README.md
+Las operaciones se realizan desde pestañas gráficas: **Inicio, Jugadores, Torneos, Inscripciones, Partidos y Clasificación**.
+
+> **Alcance:** actualmente se gestionan torneos **individuales de eliminación directa**. El modelo incluye la clase `Equipo`, pero la gestión de equipos y la doble eliminación todavía no están disponibles en la interfaz.
+
+## Cómo ejecutar en Windows
+
+**Requisito:** tener instalado **JDK 17 o superior**. Compruébalo con:
+
+```powershell
+java -version
+javac -version
 ```
 
-Las carpetas `modelo`, `enums`, `servicio` y `pruebas` son **paquetes Java**. No se utiliza Maven; por eso **no hay `pom.xml`**. La clase `Main` está en la carpeta principal.
+### Forma sencilla
 
-## Requisitos
+1. Descarga el repositorio como ZIP desde GitHub y **descomprímelo**.
+2. Abre la carpeta que contiene `Main.java`.
+3. Haz doble clic en **`ejecutar.bat`**.
+4. Se compilarán los archivos y se abrirá la ventana del Sistema de Torneos.
 
-- **JDK 17 o superior** (no basta con instalar solo JRE).
-- Una terminal (PowerShell, Símbolo del sistema, Linux/macOS), o un editor compatible con Java.
+### Desde VS Code o PowerShell
 
-Puedes comprobar la instalación con `java -version` y `javac -version`.
+Abre la terminal en la carpeta principal y ejecuta:
 
-## Cómo compilar y ejecutar
-
-Abre una terminal **dentro de `SistemaTorneos_Organizado`** y escribe:
-
-```bash
-javac -encoding UTF-8 -d . Main.java modelo/*.java enums/*.java servicio/*.java pruebas/*.java
+```powershell
+javac -encoding UTF-8 -d . (Get-ChildItem -Recurse -Filter *.java).FullName
 java Main
 ```
 
-Para ejecutar las pruebas del Sprint 2:
+**Importante:** debes ejecutar los comandos desde la carpeta donde está `Main.java`.
 
-```bash
-java pruebas.PruebasSprint2
+### ¿Quieres usar el menú antiguo?
+
+Se conserva la versión interactiva de consola del Sprint 3:
+
+```powershell
+java Main --consola
 ```
 
-> En **PowerShell** o CMD (Windows), puede usarse esta variante para compilar:
->
-> ```powershell
-> javac -encoding UTF-8 -d . Main.java modelo\*.java enums\*.java servicio\*.java pruebas\*.java
-> ```
-> Los `.class` generados no se incluyen en GitHub porque se vuelven a crear al compilar.
+También puedes utilizar `ejecutar_consola.bat` en Windows. **Ambos modos utilizan los mismos datos**.
 
-### Qué debería verse
+## Cómo usar la interfaz
 
-- En `java Main`: creación de la Copa Universitaria, ganador **Ana** y clasificación.
-- En `java pruebas.PruebasSprint2`: **7 verificaciones correctas**, con semifinales, final y controles de errores.
+1. En **Jugadores**, pulsa `Registrar jugador` y completa el formulario. Registra al menos dos jugadores.
+2. En **Torneos**, pulsa `Nuevo torneo`. Indica el videojuego, los cupos y las fechas.
+3. En **Inscripciones**, selecciona el torneo y el jugador, y pulsa `Inscribir` para cada participante.
+4. Vuelve a **Torneos**, selecciona el torneo en la tabla y pulsa `Iniciar torneo`.
+5. Con el torneo seleccionado, pulsa `Generar ronda`.
+6. En **Partidos**, selecciona un partido de la tabla y pulsa `Registrar resultado`. Escribe los puntos de cada participante.
+7. Cuando se completen todos los partidos de una ronda y queden más de un participante, pulsa `Siguiente ronda`.
+8. En **Clasificación**, selecciona el torneo para ver la tabla y, cuando esté terminado, al campeón.
 
-## Clases más importantes
+Los cambios se guardan automáticamente tras cada operación. También existe el botón **Guardar datos**.
 
-| Clase | Responsabilidad |
-| --- | --- |
-| `Torneo` | Controla participantes, rondas y estado del torneo. |
-| `Participante` | Clase abstracta base de `Jugador` y `Equipo`. |
-| `Inscripcion` | Registra y confirma participantes. |
-| `Ronda` y `Partido` | Organizan los encuentros. |
-| `Resultado` | Representa el marcador. |
-| `Clasificacion` | Resume los resultados. |
-| `GestionTorneos` | Usa las operaciones del administrador para crear o cancelar torneos. |
-| `GestionInscripciones` | Agrupa operaciones de registro y confirmación. |
+## Organización
 
-## Avances del proyecto
+```text
+Proyecto-Final-DSOO/
+├── Main.java                   # Abre Swing; --consola mantiene el menú del Sprint 3
+├── MenuConsola.java            # Menú antiguo en consola
+├── interfaz/
+│   ├── VentanaPrincipal.java   # Ventana con 6 pestañas y formularios
+│   └── Estilos.java            # Aspecto de botones, tablas y paneles
+├── modelo/                     # Clases del UML
+├── enums/                      # Enumeraciones
+├── servicio/
+│   ├── GestionAplicacion.java  # Une interfaz y lógica
+│   ├── DatosSistema.java       # Datos en memoria
+│   ├── GestorArchivos.java     # Guardado/carga y CSV
+│   ├── GestionTorneos.java
+│   └── GestionInscripciones.java
+├── pruebas/
+│   ├── DemoSprint1.java
+│   ├── PruebasSprint2.java
+│   ├── PruebasSprint3.java
+│   ├── PruebasSprint4.java
+│   └── CapturasSprint4.java
+├── evidencias/                 # UML e imágenes reales de pruebas e interfaz
+├── datos/                      # Datos locales; no deben subirse a GitHub
+├── ejecutar.bat                # Versión gráfica (Windows)
+├── ejecutar_consola.bat        # Versión consola (Windows)
+├── .gitignore
+└── README.md
+```
 
-- **Sprint 1:** clases principales a partir del UML y torneo básico.
-- **Sprint 2:** torneo de cuatro jugadores, semifinales, final y siete comprobaciones.
-- **Organización posterior al Sprint 2:** clases separadas en paquetes; mismas funciones y nuevas clases de servicio para facilitar futuras mejoras.
+## Guardado de datos
 
-## Aspectos pendientes
+Los datos se guardan en `datos/sistema.dat`, utilizando serialización Java. La carpeta también contiene los archivos `jugadores.csv`, `torneos.csv` y `partidas.csv`, que sirven como reportes legibles.
 
-- Menú interactivo para operar sin modificar el código.
-- Guardar participantes, resultados y torneos de manera permanente.
-- Interfaz gráfica.
-- Calendario completo de doble eliminación (todavía no implementado).
-- Autenticación segura: el ejemplo de administrador no debe tomarse como sistema de acceso real.
+**No modifiques `sistema.dat` manualmente ni utilices archivos `.dat` desconocidos.** Se recomienda hacer una copia de seguridad si hay información importante. Los archivos de datos generados por el usuario no se incluyen en el repositorio.
 
-## Evidencias
+El Sprint 4 sigue usando el sistema de guardado del Sprint 3, por lo que **puedes conservar la carpeta `datos`** de la versión anterior cuando actualices el código.
 
-![Diagrama de clases UML](evidencias/diagrama_uml.png)
+## Pruebas de funcionamiento
 
-![Pruebas del Sprint 2](evidencias/pruebas_sprint2.png)
+Después de compilar, puedes ejecutar:
 
-![Estructura de carpetas](evidencias/estructura_proyecto.png)
+```powershell
+java pruebas.DemoSprint1
+java pruebas.PruebasSprint2
+java pruebas.PruebasSprint3
+java pruebas.PruebasSprint4
+```
 
-## Autor
+Resultados obtenidos durante la preparación de esta versión:
 
-**Tony Sergio Palomino Frisancho** — primer año, segundo semestre.
+| Pruebas | Resultado |
+|---|---|
+| Sprint 2 | 7 verificaciones correctas |
+| Sprint 3 | 10 verificaciones correctas |
+| Sprint 4 | 18 verificaciones correctas |
+
+Las pruebas del Sprint 4 verifican las operaciones utilizadas por la interfaz: registros, validaciones, torneos, inscripciones, rondas, resultados, clasificación y recuperación de información. Se realizaron además pruebas de apertura y captura de la ventana Swing en un entorno gráfico.
+
+## Evolución del proyecto
+
+- **Sprint 1:** creación de las clases Java según el UML y demostración inicial.
+- **Sprint 2:** torneo de cuatro jugadores, validaciones, semifinales, final, clasificación y estructura organizada en paquetes.
+- **Sprint 3:** registro interactivo en consola, guardado automático y lectura de datos.
+- **Sprint 4:** interfaz gráfica Swing, formularios, tablas y operaciones conectadas con la lógica del Sprint 3.
+
+## Capturas y diseño
+
+**Pantalla de inicio**
+
+![Interfaz Sprint 4: Inicio](evidencias/sprint4_inicio.png)
+
+**Partidos registrados**
+
+![Interfaz Sprint 4: Partidos](evidencias/sprint4_partidos.png)
+
+**Clasificación**
+
+![Interfaz Sprint 4: Clasificación](evidencias/sprint4_clasificacion.png)
+
+**Esquema de organización del Sprint 4**
+
+![Arquitectura Sprint 4](evidencias/arquitectura_sprint4.png)
+
+**Diagrama UML original**
+
+![UML original](evidencias/diagrama_uml.png)
+
+## Pendientes y limitaciones
+
+- Las opciones gráficas disponibles se concentran en torneos individuales de eliminación directa.
+- La doble eliminación no está implementada.
+- No existe registro o autenticación de usuarios.
+- Los datos se guardan en archivos locales, no en un servidor o una base de datos externa.
+- Los equipos aparecen en el modelo UML, pero todavía no pueden administrarse desde las pantallas.
+
+## Integrante
+
+**Tony Sergio Palomino Frisancho** — estudiante de primer año, segundo semestre.
