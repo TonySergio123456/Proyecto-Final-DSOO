@@ -3,5 +3,6 @@
 .idea/
 .vscode/
 out/
+# Datos generados por cada usuario (no subir a GitHub)
 datos/*
 !datos/.gitkeep

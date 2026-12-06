@@ -28,7 +28,7 @@ La aplicación administra torneos individuales de videojuegos con **eliminación
 - Guardar y recuperar información al cerrar y volver a abrir el programa.
 - Exportar listados de jugadores, torneos y partidos en CSV.
 
-Las operaciones se realizan desde pestañas gráficas: **Inicio, Jugadores, Torneos, Inscripciones, Partidos y Clasificación**.
+Las operaciones se realizan desde un menú lateral con seis secciones: **Inicio, Jugadores, Torneos, Inscripciones, Partidos y Clasificación**.
 
 > **Alcance:** actualmente se gestionan torneos **individuales de eliminación directa**. El modelo incluye la clase `Equipo`, pero la gestión de equipos y la doble eliminación todavía no están disponibles en la interfaz.
 
@@ -71,16 +71,16 @@ También puedes utilizar `ejecutar_consola.bat` en Windows. **Ambos modos utiliz
 
 ## Cómo usar la interfaz
 
-1. En **Jugadores**, pulsa `Registrar jugador` y completa el formulario. Registra al menos dos jugadores.
+1. En **Jugadores**, pulsa `+ Registrar jugador` y completa el formulario. Registra al menos dos jugadores.
 2. En **Torneos**, pulsa `Nuevo torneo`. Indica el videojuego, los cupos y las fechas.
-3. En **Inscripciones**, selecciona el torneo y el jugador, y pulsa `Inscribir` para cada participante.
+3. En **Inscripciones**, selecciona el torneo y el jugador, y pulsa `Confirmar inscripción` para cada participante.
 4. Vuelve a **Torneos**, selecciona el torneo en la tabla y pulsa `Iniciar torneo`.
 5. Con el torneo seleccionado, pulsa `Generar ronda`.
 6. En **Partidos**, selecciona un partido de la tabla y pulsa `Registrar resultado`. Escribe los puntos de cada participante.
 7. Cuando se completen todos los partidos de una ronda y queden más de un participante, pulsa `Siguiente ronda`.
 8. En **Clasificación**, selecciona el torneo para ver la tabla y, cuando esté terminado, al campeón.
 
-Los cambios se guardan automáticamente tras cada operación. También existe el botón **Guardar datos**.
+Los cambios se guardan automáticamente tras cada operación. También existe el botón **Guardar cambios** en la esquina superior derecha.
 
 ## Organización
 
@@ -89,8 +89,8 @@ Proyecto-Final-DSOO/
 ├── Main.java                   # Abre Swing; --consola mantiene el menú del Sprint 3
 ├── MenuConsola.java            # Menú antiguo en consola
 ├── interfaz/
-│   ├── VentanaPrincipal.java   # Ventana con 6 pestañas y formularios
-│   └── Estilos.java            # Aspecto de botones, tablas y paneles
+│   ├── VentanaPrincipal.java   # Diseño con menú lateral, formularios y tablas
+│   └── Estilos.java            # Colores, botones, tarjetas e iconos
 ├── modelo/                     # Clases del UML
 ├── enums/                      # Enumeraciones
 ├── servicio/
@@ -148,20 +148,39 @@ Las pruebas del Sprint 4 verifican las operaciones utilizadas por la interfaz: r
 - **Sprint 2:** torneo de cuatro jugadores, validaciones, semifinales, final, clasificación y estructura organizada en paquetes.
 - **Sprint 3:** registro interactivo en consola, guardado automático y lectura de datos.
 - **Sprint 4:** interfaz gráfica Swing, formularios, tablas y operaciones conectadas con la lógica del Sprint 3.
+- **Mejora visual final:** tema gamer Arena // Esports Control con colores neón, paneles estilo HUD, botones angulares, estadísticas destacadas, ranking con posiciones especiales y estados vacíos; se conserva la lógica del sistema.
 
-## Capturas y diseño
+## Tema gamer de la interfaz
 
-**Pantalla de inicio**
+La interfaz tiene una estética de **centro de control de esports**: fondo azul casi negro, líneas de cuadrícula, acentos cian y violeta, tarjetas con esquinas recortadas, indicadores y una pantalla de inicio con un emblema de enfrentamiento «VS». Se puede navegar por las mismas seis secciones desde el menú lateral.
 
-![Interfaz Sprint 4: Inicio](evidencias/sprint4_inicio.png)
+La clasificación destaca los tres primeros puestos con colores diferentes y el sistema muestra una indicación cuando todavía no hay jugadores, torneos o resultados registrados. Los formularios también utilizan el tema oscuro. El diseño está hecho en **Java Swing / Java2D**; no necesita descargar imágenes, temas ni bibliotecas adicionales para funcionar.
 
-**Partidos registrados**
+**Las capturas muestran datos de demostración**, no datos que aparezcan automáticamente en cada instalación. Al iniciar por primera vez, primero debes registrar jugadores y crear torneos.
 
-![Interfaz Sprint 4: Partidos](evidencias/sprint4_partidos.png)
+## Capturas reales de la versión gamer
+
+**Centro de operaciones**
+
+![Inicio del tema gamer](evidencias/sprint4_inicio.png)
+
+**Jugadores y registros**
+
+![Tabla de jugadores](evidencias/gamer_jugadores.png)
+
+**Partidas y marcadores**
+
+![Centro de partidas](evidencias/sprint4_partidos.png)
 
 **Clasificación**
 
-![Interfaz Sprint 4: Clasificación](evidencias/sprint4_clasificacion.png)
+![Clasificación de jugadores](evidencias/sprint4_clasificacion.png)
+
+**Diseño de formulario**
+
+![Formulario de registro](evidencias/gamer_formulario.png)
+
+## Diagramas
 
 **Esquema de organización del Sprint 4**
 

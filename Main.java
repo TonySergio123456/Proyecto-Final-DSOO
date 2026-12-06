@@ -1,3 +1,4 @@
+import interfaz.Estilos;
 import interfaz.VentanaPrincipal;
 import servicio.GestionAplicacion;
 
@@ -15,8 +16,12 @@ public class Main {
             System.err.println("No hay entorno gráfico. Ejecuta: java Main --consola");
             return;
         }
+
+        System.setProperty("awt.useSystemAAFontSettings", "on");
+        System.setProperty("swing.aatext", "true");
         SwingUtilities.invokeLater(() -> {
             try {
+                Estilos.inicializar();
                 GestionAplicacion gestion = new GestionAplicacion(Path.of("datos", "sistema.dat"));
                 new VentanaPrincipal(gestion).setVisible(true);
             } catch (Exception ex) {

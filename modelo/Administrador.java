@@ -11,6 +11,7 @@ public class Administrador implements java.io.Serializable {
     private final int idAdministrador;
     private String nombre;
     private String correo;
+    // Demostración académica: una aplicación real no debe guardar contraseñas en texto plano.
     private String contrasena;
     private final List<Torneo> torneos = new ArrayList<>();
 
